@@ -12,7 +12,7 @@ import pandas as pd
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
-START_DATE = "2024-01-01"
+START_DATE = "1941-01-01"
 
 # ERA5 a environ 5 jours de délai.
 # On prend 6 jours pour être tranquille vis-à-vis de l'heure de mise à jour.
