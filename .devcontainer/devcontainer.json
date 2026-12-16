@@ -1,0 +1,34 @@
+{
+  "name": "heatwave-prediction",
+  "build": {
+    "dockerfile": "Dockerfile",
+    // Racine du dépôt, pour que le Dockerfile puisse copier flake.nix.
+    "context": ".."
+  },
+  "remoteUser": "vscode",
+
+  // Connexions et historiques de Claude Code et de Codex : sur des volumes
+  // Docker, ils survivent à un "Rebuild" et restent séparés de ceux de
+  // votre machine. Ne montez pas ici vos dossiers personnels.
+  "mounts": [
+    "source=heatwave-claude,target=/home/vscode/.claude,type=volume",
+    "source=heatwave-codex,target=/home/vscode/.codex,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "anthropic.claude-code",
+        "openai.chatgpt", // Codex
+        "ms-python.python",
+        "ms-toolsai.jupyter"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/home/vscode/pyenv/bin/python"
+      }
+    }
+  }
+}
